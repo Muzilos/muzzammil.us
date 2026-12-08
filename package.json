@@ -9,7 +9,11 @@
     "deploy:email": "wrangler deploy --config workers/inquiry-email/wrangler.toml",
     "deploy:production": "./publish prod",
     "deploy:staging": "./publish staging",
-    "preview": "wrangler pages dev"
+    "preview": "wrangler pages dev",
+    "catalog:seed": "node scripts/catalog-db.mjs seed",
+    "catalog:export": "node scripts/catalog-db.mjs export",
+    "admin:enroll": "node scripts/admin-enroll.mjs",
+    "admin:configure": "node scripts/admin-configure.mjs"
   },
   "devDependencies": {
     "wrangler": "4.125.0"

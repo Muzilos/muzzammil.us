@@ -7,22 +7,30 @@
   <title>Artworks — Muzzammil Mehdi</title>
   <meta name="description" content="Browse original paintings and art prints by Muzzammil Mehdi. View artwork images, media, dimensions, and prices, purchase available work, or send an inquiry.">
   <link rel="canonical" href="https://muzzammil.us/paintings/">
-  <link rel="stylesheet" href="/static/style.css?v=20261114-viewer-fit">
-  <link rel="stylesheet" href="/static/studio.css?v=20261111-christmas-pixels-2">
-  <script src="/static/populate_paintings.js?v=20261111-print-routing" type="module"></script>
-  <script src="/static/holiday-sale.js?v=20261111-shared-1" defer></script>
-  <script src="/static/snow.js?v=20261113-snow-drift-1" defer></script>
+  <link rel="stylesheet" href="/static/style.css?v=20261119-sharp-art">
+  <link rel="stylesheet" href="/static/studio.css?v=20261202-gallery-filters">
+  <script src="/static/populate_paintings.js?v=20261202-gallery-filters" type="module"></script>
+  <link rel="stylesheet" href="/static/announcement.css?v=1">
+  <script src="/static/announcement.js?v=1" type="module"></script>
+  <script src="/static/snow.js?v=20261119-snow-melt-2" defer></script>
 </head>
 <body class="flex-container simple-page">
   <a class="skip-link" href="#content">Skip to content</a>
   <div class="main">
-    <h1 class="title"><a href="/">Syed Muzzammil Mehdi</a></h1>
+    <h1 class="title"><a href="/">Muzzammil Mehdi</a></h1>
     <nav class="bar booking-nav" aria-label="Main navigation"><div class="pages"><a class="nav" href="/">Home</a><a class="nav" href="/paintings/" aria-current="page">Art</a><a class="nav" href="/about/">About</a><a class="gold-button book-me" href="/merch/"><span class="book-me-text">Merch</span></a></div></nav>
-    <a class="holiday-sale" data-holiday-sale href="/paintings/">Holiday sale — All paintings $475 or less</a>
+    <div class="site-announcement" data-site-announcement hidden></div>
     <main id="content">
-      <div class="gallery-heading">
-        <h2>Artworks</h2>
-      </div>
+      <details id="gallery-controls" class="gallery-controls" hidden>
+        <summary class="gallery-filter-toggle"><span class="gallery-slider-icon" aria-hidden="true"><span></span><span></span><span></span></span>Filters</summary>
+        <div class="gallery-filter-options">
+          <div class="gallery-control"><label for="gallery-category">Category</label><select id="gallery-category" aria-controls="paintings"><option value="">All categories</option></select></div>
+          <div class="gallery-control"><label for="gallery-sort">Sort by</label><select id="gallery-sort" aria-controls="paintings">
+            <option value="gallery">Gallery order</option><option value="collection">Collection A–Z</option><option value="title">Title A–Z</option>
+            <option value="price-asc">Price, low to high</option><option value="price-desc">Price, high to low</option>
+          </select></div>
+        </div>
+      </details>
       <div id="paintings" class="paintings-grid"><p role="status">Loading artworks…</p></div>
     </main>
   </div>

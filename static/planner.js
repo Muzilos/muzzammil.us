@@ -164,6 +164,6 @@ try {
     status.textContent = 'The preview is temporarily unavailable. Please try again later.';
   }
 } catch {
-  document.getElementById('planner-load-status').textContent = 'The preview is temporarily unavailable. You can still reserve your preorder with Stripe.';
+  document.getElementById('planner-load-status').textContent = 'The preview is temporarily unavailable.';
   status.textContent = 'The preview is temporarily unavailable. Please try again later.';
 }

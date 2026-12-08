@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>Muzzammil Mehdi Business Consultancy, LLC.</title>
+  <link rel="stylesheet" href="/static/invoice.css?v=20261119-white-green-4">
+  <script src="/static/invoice.js?v=20261125-dashboard-invoices-2" defer></script>
+</head>
+<body>
+  <main>
+    <header class="masthead"><a href="/">Muzzammil Mehdi Business Consultancy, LLC.</a></header>
+    <section class="invoice" aria-labelledby="invoice-title">
+      <div class="heading"><h1 id="invoice-title">Invoice</h1><span id="invoice-status" class="badge">Checking</span></div>
+      <p id="invoice-message" role="status" aria-live="polite">Loading your invoice securely…</p>
+      <noscript><p>Enable JavaScript to open this private invoice, check its status, and pay securely.</p></noscript>
+      <div id="invoice-details" hidden>
+        <dl class="metadata"><div><dt>Invoice reference</dt><dd id="invoice-number"></dd></div><div><dt>Issued</dt><dd id="invoice-date"></dd></div><div id="invoice-client-field" hidden><dt>Bill to</dt><dd id="invoice-client"></dd></div></dl>
+        <div class="table-wrap"><table><caption>Computer support services</caption><thead><tr><th scope="col">Description</th><th scope="col">Hours</th><th scope="col">Rate</th><th scope="col">Amount</th></tr></thead><tbody><tr><th scope="row" id="invoice-description"></th><td id="invoice-hours"></td><td id="invoice-rate"></td><td id="invoice-amount"></td></tr></tbody></table></div>
+        <dl class="total"><div><dt>Invoice total</dt><dd id="invoice-total"></dd></div><div><dt>Amount remaining</dt><dd id="invoice-remaining"></dd></div></dl>
+        <div class="actions"><a id="invoice-pay" class="button primary" hidden>Pay securely</a><a id="invoice-pdf" class="button" hidden target="_blank" rel="noreferrer noopener">Download invoice PDF</a><button id="invoice-print" type="button">Print</button></div>
+        <p id="payment-help" class="note" hidden>Pay by card or Cash App Pay on Stripe’s secure checkout. Available methods depend on your device and eligibility. Return here after paying and choose “Check payment status” to see your updated balance.</p>
+        <p class="note">For another payment method or a question about this invoice, <a id="invoice-contact" href="mailto:smm321@gmail.com">contact Muzzammil</a>. Payments made outside this checkout require confirmation before the invoice is marked paid.</p>
+      </div>
+      <button id="invoice-refresh" type="button" hidden>Check payment status</button>
+    </section>
+    <footer>This private link gives access to the invoice. Share it only with the intended recipient.</footer>
+  </main>
+</body>
+</html>

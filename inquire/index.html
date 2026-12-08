@@ -8,14 +8,14 @@
   <meta name="description" content="Ask Muzzammil Mehdi about an artwork, lessons, custom art, a studio visit, or web help. Share your project and contact details through the inquiry form.">
   <link rel="canonical" href="https://muzzammil.us/inquire/">
   <link rel="stylesheet" href="/static/style.css?v=20261020-simple">
-  <link rel="stylesheet" href="/static/studio.css?v=20261020-contact-choice">
-  <script type="module" src="/static/inquiry.js?v=20261111-print-routing"></script>
-  <script src="/static/snow.js?v=20261113-snow-drift-1" defer></script>
+  <link rel="stylesheet" href="/static/studio.css?v=20261114-nav-padding-2">
+  <script type="module" src="/static/inquiry.js?v=20261201-planner-bulk-v2"></script>
+  <script src="/static/snow.js?v=20261119-snow-melt-2" defer></script>
 </head>
 <body class="flex-container simple-page">
   <a class="skip-link" href="#content">Skip to content</a>
   <div class="main">
-    <h1 class="title"><a href="/">Syed Muzzammil Mehdi</a></h1>
+    <h1 class="title"><a href="/">Muzzammil Mehdi</a></h1>
     <nav class="bar booking-nav" aria-label="Main navigation"><div class="pages"><a class="nav" href="/">Home</a><a class="nav" href="/paintings/">Art</a><a class="nav" href="/about/">About</a><a class="gold-button book-me" href="/merch/"><span class="book-me-text">Merch</span></a></div></nav>
     <main id="content" class="text-page inquiry-page">
       <h2 id="inquiry-title">Inquire</h2>
@@ -34,7 +34,16 @@
           </div>
         </div>
         <p id="inquiry-contact-help" class="small-note inquiry-contact-help">Email or phone required.</p>
-        <label for="inquiry-message">Message</label>
+        <fieldset id="inquiry-planner-bulk" class="inquiry-form" hidden disabled>
+          <legend>Order details</legend>
+          <label for="inquiry-planner-quantity">Number of planners</label>
+          <input id="inquiry-planner-quantity" name="plannerQuantity" type="number" min="5" step="1" required>
+          <label for="inquiry-planner-country">Delivery country</label>
+          <input id="inquiry-planner-country" name="plannerCountry" autocomplete="shipping country-name" maxlength="100" pattern=".*\S.*" required>
+          <label for="inquiry-planner-postal-code">Delivery ZIP or postal code (if applicable)</label>
+          <input id="inquiry-planner-postal-code" name="plannerPostalCode" autocomplete="shipping postal-code" maxlength="20">
+        </fieldset>
+        <label id="inquiry-message-label" for="inquiry-message">Message</label>
         <textarea id="inquiry-message" name="message" rows="5" maxlength="2000" required></textarea>
         <div class="form-trap" aria-hidden="true"><label for="inquiry-website">Website</label><input id="inquiry-website" name="website" tabindex="-1" autocomplete="off"></div>
         <button class="gold-button" type="submit">Send inquiry</button>

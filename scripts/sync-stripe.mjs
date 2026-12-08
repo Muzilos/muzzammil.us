@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { parseArgs } from 'node:util';
+import { readCatalog, savePaymentFields } from './catalog-db.mjs';
 
 // Reuse matching records, replace changed offers, and retire obsolete links.
 // Keys never enter the generated catalog.
@@ -8,8 +9,9 @@ process.loadEnvFile('.env');
 if (!process.env.STRIPE_SECRET_KEY) throw new Error('STRIPE_SECRET_KEY is missing.');
 const origin = 'https://muzzammil.us';
 const catalogPath = 'static/artworks.json';
-const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
-const { values } = parseArgs({ options: { artwork: { type: 'string' } } });
+const { values } = parseArgs({ options: { artwork: { type: 'string' }, database: { type: 'string' }, remote: { type: 'boolean', default: false }, snapshot: { type: 'boolean', default: false } } });
+if (!values.database && !values.snapshot) throw new Error('Use --database NAME --remote for the live catalog, or --snapshot explicitly for the local seed file.');
+const catalog = values.database ? readCatalog(values.database, values.remote) : JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
 const selectedArtworks = catalog.artworks.filter(artwork => artwork.listed !== false
   && (!values.artwork || artwork.file === values.artwork));
 if (!selectedArtworks.length) throw new Error('No listed artwork matches the requested file.');
@@ -87,7 +89,9 @@ async function offer({ reference, name, amount, size, artwork, hours, kind, imag
   const linkReference = `production_${lookup}`;
   // Preserve the original's single-use link even after it is exhausted or
   // deactivated. Reissuing one would allow the same original to sell again.
-  let link = links.find(l => l.metadata?.reference === linkReference || l.metadata?.reference === `staging_${lookup}`);
+  const matchesPrice = link => link.metadata?.reference === linkReference || link.metadata?.reference === `staging_${lookup}`;
+  let link = kind === 'original' ? links.find(link => link.id === artwork.purchasePaymentLinkId && matchesPrice(link)) : undefined;
+  link ||= links.find(link => link.active && matchesPrice(link)) || links.find(matchesPrice);
   if (!link) {
     const metadata = {
       site: 'muzzammil.us', environment: 'production', kind,
@@ -165,7 +169,8 @@ for (const [index, artwork] of selectedArtworks.entries()) {
       artwork.stripeProductId = record.productId;
     }
   }
-  fs.writeFileSync(catalogPath, `${JSON.stringify(catalog, null, 2)}\n`);
+  if (values.database) savePaymentFields(values.database, artwork, values.remote);
+  else fs.writeFileSync(catalogPath, `${JSON.stringify(catalog, null, 2)}\n`);
   if ((index + 1) % 10 === 0) console.log(`Synced ${index + 1}/${catalog.artworks.length} artworks.`);
 }
 

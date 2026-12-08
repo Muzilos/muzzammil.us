@@ -1,8 +1,8 @@
 import { json } from '../../lib/stripe.js';
 
-// The direct Payment Link replaces the checkout that added tax and postage.
+// Retired endpoint for older preorder clients.
 export function onRequestPost() {
-  return json({ error: 'Please use the Stripe preorder link on the merch page.' }, 410);
+  return json({ error: 'Buy your planner on the merch page.' }, 410);
 }
 
 export const onRequest = onRequestPost;

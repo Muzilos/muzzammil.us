@@ -1,13 +1,47 @@
 .planner-shop { width: min(92%, 980px); margin: 42px auto 64px; }
-.planner-flyer { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; gap: 32px; padding: 28px; overflow: hidden; border: 1px solid #315344; border-radius: 8px; background: #0d1714; }
+.planner-flyer { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; gap: 32px; padding: 28px; }
 .planner-book { min-width: 0; margin: 0; }
 .flyer-copy { align-self: center; min-width: 0; color: #e4e5da; font-size: 16px; line-height: 1.6; }
 .flyer-copy h2 { margin: 0 0 18px; font: normal 34px/1.1 Georgia, serif; letter-spacing: -.025em; }
 .planner-price { margin: 0; color: #f2dfad; font-size: 28px; }
-.planner-price span { color: #b2beb5; font-size: 12px; white-space: nowrap; }
-.planner-cost-note { margin: 0 0 24px; color: #bdc5bc; font-size: 13px; }
-.planner-checkout { display: inline-block; margin-top: 20px; white-space: normal; text-align: center; }
-.planner-order-note { margin-top: 18px; color: #bdc5bc; font-size: 12px; }
+.planner-price span { color: #bdc5bc; font-size: .875rem; white-space: nowrap; }
+.planner-pricing { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+.planner-cost-note, .planner-order-note { margin: 0; color: #bdc5bc; font-size: .875rem; }
+.planner-description { margin: 6px 0 16px; }
+.planner-order-fields { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-bottom: 12px; }
+.planner-order-fields > :first-child { flex: 1 1 10rem; min-width: 0; }
+.planner-order-fields label, .planner-shipping legend { display: block; margin-bottom: 4px; font-size: .875rem; font-weight: 600; }
+.planner-order select, .planner-stepper { box-sizing: border-box; height: 42px; background-color: #12271e; border: 1px solid #548a66; border-radius: 4px; }
+.planner-order select {
+  width: 100%; padding: 0 29px 0 9px; appearance: none; color: inherit; font: inherit;
+  background-image: linear-gradient(45deg, transparent 50%, #e4e5da 50%), linear-gradient(135deg, #e4e5da 50%, transparent 50%);
+  background-position: right 15px center, right 10px center; background-size: 5px 5px; background-repeat: no-repeat;
+}
+.planner-stepper { display: grid; grid-template-columns: 36px 38px 36px; }
+.planner-stepper button, .planner-stepper input { min-width: 0; padding: 0; color: inherit; border: 0; background: none; font: inherit; text-align: center; }
+.planner-stepper input { appearance: textfield; border-inline: 1px solid #345343; border-radius: 0; }
+.planner-stepper input::-webkit-inner-spin-button, .planner-stepper input::-webkit-outer-spin-button { appearance: none; }
+.planner-stepper button { cursor: pointer; }
+.planner-stepper button:hover:not(:disabled) { background: #254735; }
+.planner-stepper button:disabled { opacity: .45; cursor: default; }
+.planner-order select:focus-visible, .planner-order input:focus-visible { outline: 2px solid #00c8c8; outline-offset: 2px; }
+.planner-shipping { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.planner-shipping legend { padding: 0; }
+.planner-rates { display: grid; gap: 6px; }
+.planner-rate { display: flex; align-items: center; gap: 8px; min-height: 38px; box-sizing: border-box; padding: 5px 10px; border: 1px solid #344c3e; border-radius: 4px; font-size: .875rem; }
+label.planner-rate { cursor: pointer; }
+.planner-rate:has(input:checked) { background: #172a21; border-color: #548a66; }
+.planner-rate input { flex: none; margin: 0; accent-color: #e3bd62; }
+.planner-rate strong { margin-left: auto; color: #f2dfad; white-space: nowrap; }
+.planner-quote { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; margin: 14px 0 0; font-size: .875rem; font-variant-numeric: tabular-nums; }
+.planner-quote > div { display: flex; justify-content: space-between; gap: 6px; }
+.planner-quote dd { margin: 0; color: #f2dfad; white-space: nowrap; }
+.planner-quote .planner-total { grid-column: 1 / -1; padding-top: 6px; border-top: 1px solid #344c3e; font-weight: 700; }
+.planner-order .planner-checkout { display: block; box-sizing: border-box; width: 100%; margin-top: 12px; text-align: center; }
+.planner-checkout:disabled { opacity: .6; cursor: default; }
+#planner-address-help { margin: 6px 0 0; }
+#planner-order-note { margin-top: 4px; }
+#planner-checkout-status:empty { display: none; }
 #planner-load-status:empty, #preview-status:empty { display: none; }
 .planner-book button { padding: 8px 13px; border: 1px solid #728b79; border-radius: 4px; color: #f2dfad; background: #204e3c; cursor: pointer; font: inherit; }
 .planner-book button:disabled { opacity: .45; cursor: default; }

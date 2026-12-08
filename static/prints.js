@@ -5,7 +5,7 @@ import { presentArtworkImage } from './artwork-image.js';
   const status = document.getElementById('print-status');
   try {
     const reference = new URLSearchParams(location.search).get('artwork');
-    const response = await fetch('/static/artworks.json', { cache: 'no-cache' });
+    const response = await fetch('/api/artworks', { cache: 'no-cache' });
     if (!response.ok) throw new Error();
     const catalog = await response.json();
     const artwork = catalog.artworks.find(a => a.listed !== false && (a.file === reference || a.slug === reference));

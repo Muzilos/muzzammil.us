@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Studio administration — Muzzammil Mehdi</title>
+  <link rel="stylesheet" href="/admin/style.css?v=20261201-artwork-sale">
+  <link rel="stylesheet" href="/static/announcement.css?v=1">
+  <script type="module" src="/admin/app.js?v=20261202-checkout-cancellation"></script>
+</head>
+<body>
+  <header><a href="/">Muzzammil Mehdi</a><span>Studio administration</span><button id="logout" hidden>Sign out</button></header>
+  <main>
+    <p id="message" role="status" aria-live="polite">Checking your session…</p>
+    <nav id="dashboard-nav" aria-label="Administration" hidden><button id="open-artworks" type="button" aria-pressed="true">Artworks</button><button id="open-invoices" type="button" aria-pressed="false">Invoices</button><button id="open-announcement" type="button" aria-pressed="false">Announcement</button></nav>
+    <section id="login" class="card narrow" hidden>
+      <p class="eyebrow">Private studio</p><h1>Welcome back.</h1>
+      <p>Enter the current six-digit code from your authenticator app. You can sign in from any browser.</p>
+      <form id="login-form"><label for="login-code">Authenticator code</label><input id="login-code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required><button>Sign in</button></form>
+    </section>
+    <section id="setup" class="card narrow" hidden>
+      <p class="eyebrow">First visit</p><h1>Connect your authenticator.</h1>
+      <p>Add a new time-based account to your authenticator app using this setup key. Save a secure backup in your password manager. Once confirmed, use this authenticator account to sign in from any browser.</p>
+      <label for="setup-key">Setup key</label><input id="setup-key" readonly spellcheck="false" autocomplete="off"><button id="copy-key" type="button">Copy setup key</button>
+      <p><a id="authenticator-link">Open in an authenticator app on this device</a></p>
+      <form id="setup-form"><label for="setup-code">Confirm with a six-digit code</label><input id="setup-code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required><button>Enable access</button></form>
+    </section>
+    <section id="studio" hidden>
+      <div class="intro"><div><p class="eyebrow">Your collection</p><h1>Artworks</h1><p>Saved changes appear on the website immediately.</p></div><div class="actions"><a href="/paintings/?edit=1">Edit live gallery ↗</a><a href="/?edit=1">Edit homepage ↗</a><button id="export">Export catalog backup</button></div></div>
+      <div class="workspace">
+        <aside><label for="search">Find an artwork</label><input id="search" type="search" placeholder="Search title or filename"><p id="count"></p><div id="artwork-list"></div></aside>
+        <div id="artwork-editor" class="card" hidden>
+          <div class="artwork-heading"><img id="preview" alt="Selected artwork"><div><p class="eyebrow">Artwork details</p><h2 id="editor-title"></h2><p id="file"></p></div></div>
+          <form id="sale-editor" aria-labelledby="sale-title">
+            <h2 id="sale-title">Original sale</h2>
+            <div class="pair">
+              <div><label for="sale-price">Price (USD)</label><input id="sale-price" name="price" maxlength="10" required aria-describedby="sale-price-help"><p class="note" id="sale-price-help">Enter an amount, 0 for not for sale, or Inquire.</p></div>
+              <div><label for="sale-status">Sale status</label><select id="sale-status" name="status"><option value="available">Available</option><option value="sold">Sold</option><option value="reserved">Reserved</option><option value="unavailable">Unavailable</option></select></div>
+            </div>
+            <button id="sale-save" type="submit">Save price and status</button>
+            <button id="sale-cancel-checkouts" type="submit" aria-describedby="sale-feedback" hidden>Cancel open checkouts and save</button>
+            <p class="note" id="sale-feedback" role="status" aria-live="polite"></p>
+          </form>
+          <form id="editor">
+          <label for="title">Title</label><input id="title" name="title" maxlength="300" required>
+          <label for="description">Description</label><textarea id="description" name="description" rows="5" maxlength="5000"></textarea>
+          <div class="pair"><div><label for="size">Dimensions</label><input id="size" name="size" maxlength="150"></div><div><label for="medium">Medium</label><input id="medium" name="medium" maxlength="200"></div></div>
+          <label for="image">Full image path</label><input id="image" name="image" maxlength="1000" placeholder="/paintings/imported/artwork.jpg">
+          <label for="thumbnail">Thumbnail path</label><input id="thumbnail" name="thumbnail" maxlength="1000" placeholder="/paintings/imported/thumbs/artwork.webp">
+          <div class="pair"><div><label for="collection">Collection</label><input id="collection" name="collection" maxlength="150"></div><div><label for="tags">Tags, separated by commas</label><input id="tags" name="tags"></div></div>
+          <div class="pair"><div><p class="note">Use Edit live gallery or Edit homepage to drag artworks into order.</p></div><div><label for="thumbnailRotation">Image rotation</label><select id="thumbnailRotation" name="thumbnailRotation"><option value="0">None</option><option value="90">90°</option></select></div></div>
+          <label class="check"><input name="listed" type="checkbox"> Show in the gallery</label><label class="check"><input name="featured" type="checkbox"> Feature on the homepage</label>
+          <p class="note">Image paths refer to files already hosted on the website.</p>
+          <div class="actions"><button id="save">Save artwork</button><button id="reload" type="button" class="secondary">Reload from database</button><a id="view" target="_blank" rel="noopener">View artwork ↗</a></div>
+          </form>
+        </div>
+      </div>
+    </section>
+    <section id="announcement" hidden aria-labelledby="announcement-title">
+      <h1 id="announcement-title">Announcement</h1>
+      <p>The banner appears on Home, Art, About, and the legacy Services page when it’s visible.</p>
+      <form id="announcement-form" class="card">
+        <fieldset id="announcement-fields" disabled>
+          <label class="check"><input name="enabled" type="checkbox"> Show the announcement banner</label>
+          <label for="announcement-message">Message</label>
+          <textarea id="announcement-message" name="message" rows="2" maxlength="240"></textarea>
+          <label for="announcement-link">Link (optional)</label>
+          <input id="announcement-link" name="link" maxlength="1000" placeholder="/paintings/" aria-describedby="announcement-link-help">
+          <p class="note" id="announcement-link-help">Enter a website path or a full HTTPS link.</p>
+          <label for="announcement-color">Background color</label>
+          <input id="announcement-color" name="backgroundColor" type="color" value="#256449" aria-describedby="announcement-color-help">
+          <p class="note" id="announcement-color-help">Text color adjusts for contrast.</p>
+          <div id="announcement-preview" hidden>
+            <h2>Preview</h2>
+            <div id="announcement-sample" class="site-announcement" hidden></div>
+          </div>
+        </fieldset>
+        <div class="actions"><button id="announcement-save" disabled>Save announcement</button><button id="announcement-reload" type="button" class="secondary">Reload settings</button></div>
+        <p id="announcement-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+    <section id="billing" hidden aria-labelledby="billing-title">
+      <div class="intro"><div><p class="eyebrow">Muzzammil Mehdi Business Consultancy, LLC.</p><h1 id="billing-title">Invoices</h1><p>Create an invoice, then share its private payment link.</p></div><button id="invoice-refresh-list" type="button" class="secondary">Refresh payment statuses</button></div>
+      <div class="invoice-workspace">
+        <form id="create-invoice" class="card">
+          <h2>New invoice</h2>
+          <label for="service-description">Work performed</label><textarea id="service-description" name="description" rows="3" maxlength="500" placeholder="Computer cleanup and antivirus installation" required></textarea>
+          <div class="pair"><div><label for="service-hours">Hours</label><input id="service-hours" name="hours" type="number" min="0.01" max="10000" step="0.01" placeholder="3.5" required></div><div><label for="service-rate">Hourly rate (USD)</label><input id="service-rate" name="rate" type="number" min="0.01" max="10000" step="0.01" value="50" required></div></div>
+          <label for="client-name">Client name (optional)</label><input id="client-name" name="clientName" maxlength="200" autocomplete="off">
+          <label for="client-email">Client email (optional)</label><input id="client-email" name="clientEmail" type="email" maxlength="254" autocomplete="off">
+          <p class="invoice-estimate">Total <output id="invoice-estimate" for="service-hours service-rate" aria-live="polite">Enter hours to calculate</output></p>
+          <p class="note">The client can pay by card or Cash App Pay and download a PDF. Creating an invoice does not email it or charge the client.</p>
+          <button id="invoice-create-button" type="submit">Create invoice</button>
+          <p id="invoice-create-message" role="status" aria-live="polite"></p>
+        </form>
+        <div><div class="invoice-list-heading"><h2>Your invoices</h2><span id="invoice-count"></span></div><p id="invoice-list-message" role="status" aria-live="polite"></p><div id="invoice-list"></div><button id="invoice-load-more" class="secondary" type="button" hidden>Load older invoices</button></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

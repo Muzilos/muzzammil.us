@@ -1,11 +1,66 @@
 import { presentArtworkImage } from './artwork-image.js';
+import { orderedFeaturedArtworks } from './artwork-order.js';
+import { browseArtworks, galleryCategories } from './gallery-browse.js';
+import { createSiteEditor } from './site-editor.js?v=20261201-artwork-sale';
 
 (function () {
   "use strict";
 
-  const catalogUrl = "/static/artworks.json";
+  const catalogUrl = "/api/artworks";
   let loadedCatalog = null;
   let activeArtworkModal = null;
+  let siteEditor = null;
+  let carouselController = null;
+  let currentFeaturedFile = null;
+  const gallery = document.getElementById("paintings");
+  const galleryControls = document.getElementById("gallery-controls");
+  const galleryCategory = document.getElementById("gallery-category");
+  const gallerySort = document.getElementById("gallery-sort");
+  let categories = [];
+
+  function showGallerySelection() {
+    const category = categories.find(option => option.value === galleryCategory.value);
+    const artworks = browseArtworks(loadedCatalog.artworks, category, gallerySort.value, canCheckout);
+    renderGallery(gallery, { ...loadedCatalog, artworks });
+  }
+
+  function updateGallery(editing) {
+    if (!galleryControls) {
+      renderGallery(gallery, loadedCatalog);
+      return;
+    }
+    galleryControls.hidden = editing;
+    if (editing) {
+      renderGallery(gallery, loadedCatalog);
+      return;
+    }
+    const selected = galleryCategory.value;
+    categories = galleryCategories(loadedCatalog.artworks);
+    const options = [new Option("All categories", "")];
+    for (const [label, collection] of [["Collections", true], ["Tags", false]]) {
+      const group = document.createElement("optgroup");
+      group.label = label;
+      for (const category of categories.filter(option => option.collection === collection && option.value !== "uncategorized")) {
+        group.append(new Option(category.label, category.value));
+      }
+      if (group.children.length) options.push(group);
+    }
+    if (categories.some(category => category.value === "uncategorized")) options.push(new Option("Uncategorized", "uncategorized"));
+    galleryCategory.replaceChildren(...options);
+    galleryCategory.value = categories.some(category => category.value === selected) ? selected : "";
+    showGallerySelection();
+  }
+
+  galleryCategory?.addEventListener("change", showGallerySelection);
+  gallerySort?.addEventListener("change", showGallerySelection);
+
+  function renderCatalog(catalog, editing = false) {
+    activeArtworkModal?.dismiss(false);
+    loadedCatalog = { ...catalog, artworks: catalog.artworks.filter(a => editing || a.listed !== false) };
+    const carousel = document.getElementById('featured-artworks');
+    if (gallery) updateGallery(editing);
+    if (carousel) renderCarousel(carousel, { ...loadedCatalog, artworks: loadedCatalog.artworks.filter(a => a.listed !== false) });
+  }
 
   window.addEventListener("pageshow", resetCheckoutState);
   window.addEventListener("focus", resetCheckoutState);
@@ -13,7 +68,6 @@ import { presentArtworkImage } from './artwork-image.js';
   loadArtwork();
 
   async function loadArtwork() {
-    const gallery = document.getElementById("paintings");
     const carousel = document.getElementById("featured-artworks");
     if (!gallery && !carousel) return;
 
@@ -25,9 +79,11 @@ import { presentArtworkImage } from './artwork-image.js';
       validateCatalog(catalog);
       catalog.artworks = catalog.artworks.filter((artwork) => artwork.listed !== false);
       loadedCatalog = catalog;
-      if (gallery) renderGallery(gallery, catalog);
+      if (gallery) updateGallery(false);
       if (carousel) renderCarousel(carousel, catalog);
       syncArtworkFromUrl();
+      siteEditor = createSiteEditor({ render: renderCatalog });
+      siteEditor.init().catch(error => console.error('Unable to initialize site editor:', error));
     } catch (error) {
       console.error("Unable to load the artwork catalog:", error);
       const message = document.createElement("p");
@@ -188,7 +244,7 @@ import { presentArtworkImage } from './artwork-image.js';
     const url = new URL(window.location.href);
     const slug = url.searchParams.get("artwork");
     if (!slug) {
-      activeArtworkModal?.dismiss(false);
+      activeArtworkModal?.dismiss(true);
       return;
     }
 
@@ -213,18 +269,28 @@ import { presentArtworkImage } from './artwork-image.js';
 
   function renderGallery(gallery, catalog) {
     const fragment = document.createDocumentFragment();
+    if (!catalog.artworks.length) {
+      const message = document.createElement("p");
+      message.textContent = "No artworks to display.";
+      gallery.replaceChildren(message);
+      return;
+    }
 
     catalog.artworks.forEach((artwork) => {
       const paths = pathsForArtwork(artwork, false);
       const card = document.createElement("article");
       card.className = "painting-container";
+      card.dataset.artworkFile = artwork.file;
 
       const imageControl = document.createElement("button");
       imageControl.type = "button";
       imageControl.className = "painting-image-link painting-image-button";
       imageControl.dataset.artworkSlug = artworkSlug(artwork);
       imageControl.setAttribute("aria-label", `View ${artwork.title}`);
-      imageControl.addEventListener("click", () => selectArtwork(artwork, paths, catalog.currency, imageControl));
+      imageControl.addEventListener("click", () => {
+        if (siteEditor?.active) siteEditor.edit(artwork.file, imageControl);
+        else selectArtwork(artwork, paths, catalog.currency, imageControl);
+      });
 
       const image = document.createElement("img");
       image.className = "art";
@@ -260,7 +326,7 @@ import { presentArtworkImage } from './artwork-image.js';
         const buyButton = document.createElement("button");
         buyButton.type = "button";
         buyButton.className = "buy-button";
-        buyButton.textContent = /\(print\)/i.test(artwork.title) ? "Buy print" : "Buy original";
+        buyButton.textContent = /\(print\)/i.test(artwork.title) ? "Buy print" : "Buy";
         buyButton.setAttribute("aria-label", `Buy ${artwork.title} for ${displayPrice(artwork, catalog.currency)}`);
         buyButton.addEventListener("click", () => initiateCheckout(card, artwork));
         actions.appendChild(buyButton);
@@ -277,6 +343,9 @@ import { presentArtworkImage } from './artwork-image.js';
   }
 
   function renderCarousel(carousel, catalog) {
+    carouselController?.abort();
+    carouselController = new AbortController();
+    document.querySelectorAll('#featured-navigation .carousel-dots').forEach(node => node.remove());
     const featured = orderedFeaturedArtworks(catalog);
     let suppressSlideClick = false;
     let suppressResetTimer;
@@ -304,6 +373,7 @@ import { presentArtworkImage } from './artwork-image.js';
     function show(index) {
       current = (index + featured.length) % featured.length;
       const artwork = featured[current];
+      currentFeaturedFile = artwork.file;
       const paths = pathsForArtwork(artwork, true);
       const slide = document.createElement("button");
       slide.className = "featured-slide";
@@ -315,7 +385,8 @@ import { presentArtworkImage } from './artwork-image.js';
           suppressSlideClick = false;
           return;
         }
-        selectArtwork(artwork, paths, catalog.currency, slide);
+        if (siteEditor?.active) siteEditor.edit(artwork.file, slide);
+        else selectArtwork(artwork, paths, catalog.currency, slide);
       });
 
       const image = document.createElement("img");
@@ -325,7 +396,7 @@ import { presentArtworkImage } from './artwork-image.js';
       if (current === 0) image.fetchPriority = "high";
       const caption = document.createElement("span");
       caption.className = "featured-caption";
-      caption.textContent = `${artwork.title} · ${displayPrice(artwork, catalog.currency)}`;
+      caption.textContent = artwork.title;
       slide.append(presentArtworkImage(image, artwork.thumbnailRotation), caption);
       viewport.replaceChildren(slide);
 
@@ -353,7 +424,7 @@ import { presentArtworkImage } from './artwork-image.js';
         event.preventDefault();
         show(current + 1);
       }
-    });
+    }, { signal: carouselController.signal });
     addHorizontalSwipe(viewport, () => {
       markCarouselSwipe();
       show(current - 1);
@@ -368,7 +439,7 @@ import { presentArtworkImage } from './artwork-image.js';
     } else {
       carousel.replaceChildren(previous, viewport, next, dots);
     }
-    show(0);
+    show(Math.max(0, featured.findIndex(a => a.file === currentFeaturedFile)));
 
     featured.slice(1).forEach((artwork) => {
       const preload = new Image();
@@ -384,18 +455,6 @@ import { presentArtworkImage } from './artwork-image.js';
     button.setAttribute("aria-label", label);
     button.textContent = text;
     return button;
-  }
-
-  function orderedFeaturedArtworks(catalog) {
-    const featured = catalog.artworks.filter((artwork) => artwork.featured);
-    featured
-      .filter((artwork) => Number.isInteger(artwork.featuredPosition))
-      .sort((left, right) => left.featuredPosition - right.featuredPosition)
-      .forEach((artwork) => {
-        featured.splice(featured.indexOf(artwork), 1);
-        featured.splice(Math.max(0, artwork.featuredPosition - 1), 0, artwork);
-      });
-    return featured;
   }
 
   function visibleArtworkSequence() {
@@ -539,7 +598,7 @@ import { presentArtworkImage } from './artwork-image.js';
       const buyButton = document.createElement("button");
       buyButton.type = "button";
       buyButton.className = "buy-button artwork-modal-buy";
-      buyButton.textContent = /\(print\)/i.test(artwork.title) ? "Buy this print" : "Buy this original";
+      buyButton.textContent = /\(print\)/i.test(artwork.title) ? "Buy this print" : "Buy";
       buyButton.setAttribute("aria-label", `Buy ${artwork.title} for ${displayPrice(artwork, currency)}`);
       buyButton.addEventListener("click", () => initiateCheckout(modal, artwork));
       actions.appendChild(buyButton);
@@ -582,7 +641,7 @@ import { presentArtworkImage } from './artwork-image.js';
       document.body.classList.remove("modal-open");
       modal.remove();
       if (activeArtworkModal?.element === modal) activeArtworkModal = null;
-      if (restoreFocus && trigger?.focus) trigger.focus();
+      if (restoreFocus) (trigger?.isConnected ? trigger : galleryControls?.querySelector("summary"))?.focus();
     }
 
     function closeModal() {

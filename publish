@@ -51,6 +51,7 @@ rm -rf -- "$build_dir"
 mkdir -p "$build_dir"
 
 cp -R \
+  "$repository_dir/admin" \
   "$repository_dir/animations" \
   "$repository_dir/blog" \
   "$repository_dir/paintings" \
@@ -61,8 +62,12 @@ cp -R \
   "$repository_dir/merch" \
   "$repository_dir/prints" \
   "$repository_dir/inquire" \
+  "$repository_dir/invoice" \
   "$repository_dir/approaches" \
   "$build_dir/"
+
+# The database is authoritative; never publish the seed snapshot.
+rm -f -- "$build_dir/static/artworks.json"
 
 # Keep previous merchandise concepts and previews private. The planner uses
 # static/planner.* and its own explicitly supplied PDF under static/planner/.

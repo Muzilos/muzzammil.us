@@ -1,0 +1,13 @@
+.site-announcement {
+  box-sizing: border-box;
+  flex: none;
+  width: fit-content;
+  max-width: min(calc(100% - 16px), 62rem);
+  margin: 14px auto 0;
+  font: bold 1rem/1.4 'Courier New', monospace;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.site-announcement > :is(a, span) { display: block; padding: 12px 18px; color: inherit; }
+.site-announcement > a { text-decoration: underline; text-underline-offset: .18em; }
+.site-announcement > a:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }

@@ -1,0 +1,27 @@
+CREATE TABLE IF NOT EXISTS service_invoices (
+  reference TEXT PRIMARY KEY,
+  request_id TEXT NOT NULL UNIQUE,
+  fingerprint TEXT NOT NULL,
+  token_hash TEXT NOT NULL UNIQUE,
+  token_encrypted TEXT NOT NULL,
+  description TEXT NOT NULL,
+  hours_hundredths INTEGER NOT NULL CHECK (hours_hundredths > 0),
+  hourly_rate_cents INTEGER NOT NULL CHECK (hourly_rate_cents > 0),
+  amount_cents INTEGER NOT NULL CHECK (amount_cents >= 50 AND amount_cents <= 99999999),
+  client_name TEXT NOT NULL DEFAULT '',
+  client_email TEXT NOT NULL DEFAULT '',
+  customer_id TEXT,
+  stripe_invoice_id TEXT UNIQUE,
+  stripe_reference TEXT,
+  stripe_item_id TEXT,
+  pdf_url TEXT,
+  status TEXT NOT NULL DEFAULT 'creating',
+  remaining_cents INTEGER,
+  last_error TEXT,
+  lock_token TEXT,
+  lock_expires INTEGER,
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL,
+  checked_at INTEGER
+);
+CREATE INDEX IF NOT EXISTS service_invoices_created ON service_invoices(created_at DESC, reference DESC);

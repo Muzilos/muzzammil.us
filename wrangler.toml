@@ -5,6 +5,12 @@ compatibility_date = "2026-10-20"
 [vars]
 SITE_ENVIRONMENT = "production"
 
+[[d1_databases]]
+binding = "ARTWORKS_DB"
+database_name = "muzzammil-artworks-production"
+database_id = "85eaed66-e684-465d-a39d-4d9ec05af144"
+migrations_dir = "migrations"
+
 [[kv_namespaces]]
 binding = "INQUIRY_LIMITS"
 id = "8e44b8575cba4e3e9c0bd0ebebd404ea"
@@ -16,6 +22,12 @@ service = "muzzammil-inquiry-email"
 # Staging keeps its own inquiry counters. Secrets stay in Pages settings.
 [env.preview.vars]
 SITE_ENVIRONMENT = "staging"
+
+[[env.preview.d1_databases]]
+binding = "ARTWORKS_DB"
+database_name = "muzzammil-artworks-staging"
+database_id = "4842bb76-1bdf-4ae0-b116-f8696a6deeee"
+migrations_dir = "migrations"
 
 [[env.preview.kv_namespaces]]
 binding = "INQUIRY_LIMITS"

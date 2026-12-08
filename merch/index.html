@@ -5,19 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Merch — Muzzammil Mehdi</title>
-  <meta name="description" content="Preorder the 2027 pocket planner by Muzzammil Mehdi. $24.00 each, including taxes and shipping.">
+  <meta name="description" content="Preorder the 2027 pocket planner by Muzzammil Mehdi. $17.00 each, including tax, plus shipping.">
   <link rel="canonical" href="https://muzzammil.us/merch/">
   <link rel="stylesheet" href="/static/style.css?v=20261020-simple">
-  <link rel="stylesheet" href="/static/studio.css?v=20261111-neon-tokyo-3">
-  <link rel="stylesheet" href="/static/planner.css?v=20261102-pocket-planner">
-  <script type="module" src="/static/planner.js?v=20261027-pocket-planner"></script>
+  <link rel="stylesheet" href="/static/studio.css?v=20261114-nav-padding-2">
+  <link rel="stylesheet" href="/static/planner.css?v=20261202-delivery">
+  <script type="module" src="/static/planner.js?v=20261201-planner-shipping"></script>
+  <script type="module" src="/static/planner-checkout.js?v=20261202-delivery"></script>
   <noscript><style>.planner-book #preview-status, .planner-book .preview-controls { display: none; }</style></noscript>
-  <script src="/static/snow.js?v=20261113-snow-drift-1" defer></script>
+  <script src="/static/snow.js?v=20261119-snow-melt-2" defer></script>
 </head>
 <body class="flex-container simple-page merch-page">
   <a class="skip-link" href="#content">Skip to content</a>
   <div class="main">
-    <h1 class="title"><a href="/">Syed Muzzammil Mehdi</a></h1>
+    <h1 class="title"><a href="/">Muzzammil Mehdi</a></h1>
     <nav class="bar booking-nav" aria-label="Main navigation"><div class="pages"><a class="nav" href="/">Home</a><a class="nav" href="/paintings/">Art</a><a class="nav" href="/about/">About</a><a class="gold-button book-me" href="/merch/" aria-current="page"><span class="book-me-text">Merch</span></a></div></nav>
     <main id="content" class="planner-shop">
       <article class="planner-flyer" aria-labelledby="planner-title">
@@ -33,11 +34,37 @@
         </figure>
         <div class="flyer-copy">
           <h2 id="planner-title">2027 pocket planner</h2>
-          <p class="planner-price">$24.00 <span>each</span></p>
-          <p class="planner-cost-note">Taxes, worldwide shipping, and all fees included.</p>
-          <p>Preorder your 2027 pocket planner.<br>Each planner includes high quality prints of entirely handmade artwork.</p>
-          <a id="planner-checkout" class="gold-button planner-checkout" href="https://buy.stripe.com/6oU00k5uc9jMbS4cdA2ZO3V">Reserve your planner</a>
-          <p id="planner-order-note" class="planner-order-note">You will be notified when your orders are ready to ship.</p>
+          <div class="planner-pricing">
+            <p class="planner-price">$17.00 <span>each</span></p><p class="planner-cost-note">Tax included</p>
+          </div>
+          <p class="planner-description">Preorder a pocket planner filled with prints of handmade artwork.</p>
+          <form id="planner-checkout" class="planner-order" hidden>
+            <div class="planner-order-fields">
+              <div><label for="planner-country">Ship to</label><select id="planner-country" name="country" autocomplete="shipping country" required></select></div>
+              <div>
+                <label for="planner-quantity">Quantity</label>
+                <div class="planner-stepper">
+                  <button id="planner-less" type="button" aria-label="Decrease quantity">−</button>
+                  <input id="planner-quantity" name="quantity" type="number" inputmode="numeric" min="1" step="1" value="1" required>
+                  <button id="planner-more" type="button" aria-label="Increase quantity">+</button>
+                </div>
+              </div>
+            </div>
+            <fieldset id="planner-shipping" class="planner-shipping">
+              <legend>Shipping method</legend>
+              <div id="planner-rates" class="planner-rates"></div>
+            </fieldset>
+            <dl id="planner-quote" class="planner-quote" aria-live="polite" aria-atomic="true">
+              <div><dt>Items</dt><dd id="planner-subtotal"></dd></div>
+              <div><dt>Shipping</dt><dd id="planner-shipping-price"></dd></div>
+              <div class="planner-total"><dt>Estimated total</dt><dd id="planner-total"></dd></div>
+            </dl>
+            <button type="submit" class="gold-button planner-checkout" aria-describedby="planner-address-help">Buy now</button>
+            <p id="planner-address-help" class="planner-order-note">Stripe Checkout collects your delivery address and confirms the total.</p>
+            <p id="planner-checkout-status" role="status"></p>
+          </form>
+          <noscript><p class="planner-order-note">Enable JavaScript to choose shipping and buy your planner.</p></noscript>
+          <p id="planner-order-note" class="planner-order-note">You’ll be notified when your preorder is ready to ship.</p>
           <p id="planner-load-status" role="status"></p>
         </div>
       </article>

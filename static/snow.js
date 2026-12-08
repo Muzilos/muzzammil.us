@@ -17,32 +17,50 @@
   let lastFrame = 0;
   let activePage = true;
 
-  const storageKey = 'holiday-snow-drift-v1';
+  // Ignore the old permanent drift so returning visitors start without its buildup.
+  const storageKey = 'holiday-snow-drift-v2';
   const bins = 96;
-  const maxDepth = 40;
+  const maxDepth = 16;
+  const meltInterval = 2 * 60 * 1000;
+  const maxAge = 30 * 60 * 1000;
   let settled = readDrift();
   let pending = Array(bins).fill(0);
   let saving = false;
 
-  function readDrift() {
+  function melted(depths, elapsed) {
+    return depths.map(depth => elapsed >= maxAge || !Number.isFinite(depth)
+      ? 0 : Math.max(0, Math.min(maxDepth, depth) - elapsed / meltInterval));
+  }
+
+  function readDrift(now = Date.now()) {
     try {
       const value = JSON.parse(window.localStorage.getItem(storageKey));
-      if (value && value.version === 1 && Array.isArray(value.depths) && value.depths.length === bins) {
-        return value.depths.map(depth => Number.isFinite(depth) ? Math.max(0, Math.min(maxDepth, depth)) : 0);
+      if (value && value.version === 2 && Number.isFinite(value.updatedAt)
+          && value.updatedAt > 0 && value.updatedAt <= now
+          && Array.isArray(value.depths) && value.depths.length === bins) {
+        return { depths: melted(value.depths, now - value.updatedAt), updatedAt: now };
       }
     } catch (_) { /* Storage may be unavailable or contain invalid data. */ }
-    return Array(bins).fill(0);
+    return { depths: Array(bins).fill(0), updatedAt: now };
+  }
+
+  function melt(now = Date.now()) {
+    if (now <= settled.updatedAt) return;
+    settled.depths = melted(settled.depths, now - settled.updatedAt);
+    settled.updatedAt = now;
   }
 
   function persist() {
     if (saving || !pending.some(depth => depth > 0)) return;
     const save = () => {
-      const latest = readDrift();
-      const next = latest.map((depth, index) => Math.min(maxDepth, Math.max(depth, settled[index]) + pending[index]));
+      const now = Date.now();
+      melt(now);
+      const latest = readDrift(now);
+      const next = latest.depths.map((depth, index) => Math.min(maxDepth, Math.max(depth, settled.depths[index]) + pending[index]));
       try {
-        window.localStorage.setItem(storageKey, JSON.stringify({ version: 1, depths: next }));
+        window.localStorage.setItem(storageKey, JSON.stringify({ version: 2, depths: next, updatedAt: now }));
       } catch (_) { /* Keep the drift in memory when storage is blocked or full. */ }
-      settled = next;
+      settled = { depths: next, updatedAt: now };
       pending.fill(0);
     };
     // Serialize deposits from different tabs so their snow is added, never overwritten.
@@ -58,7 +76,7 @@
   }
 
   function depthAt(index) {
-    return Math.min(maxDepth, settled[index] + pending[index]);
+    return Math.min(maxDepth, settled.depths[index] + pending[index]);
   }
 
   function deposit(snow, index) {
@@ -72,6 +90,7 @@
   }
 
   function drawDrift() {
+    melt();
     context.fillStyle = '#fff';
     context.globalAlpha = 0.85;
     const binWidth = width / bins;

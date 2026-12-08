@@ -6,7 +6,7 @@
       "title": "God her warm light every day we stray further",
       "size": "12 × 12 in",
       "medium": "Mixed media on wood",
-      "price": 47500,
+      "price": 35000,
       "image": "/paintings/imported/god-her-warm-light-gallery.jpg",
       "thumbnail": "/paintings/imported/thumbs/god-her-warm-light-gallery.webp",
       "file": "imported/god-her-warm-light.jpg",
@@ -50,8 +50,8 @@
           "paymentLink": "https://buy.stripe.com/6oU4gAe0IcvY6xK7Xk2ZP3F"
         }
       ],
-      "purchasePaymentLink": "https://buy.stripe.com/cNi7sMcWE7bEaO02D02ZO3W",
-      "purchasePaymentLinkId": "plink_1UaWFQJfRoNnQ3sF8mYpTo0j",
+      "purchasePaymentLink": "https://buy.stripe.com/8x214o1dWcvY3ly0uS2ZQ05",
+      "purchasePaymentLinkId": "plink_1Ui0F2JfRoNnQ3sFl2IF93KB",
       "stripeProductId": "prod_Vbjirau9bTiEot",
       "printPaymentLink": "https://buy.stripe.com/8x2fZicWEdA2cW84L82ZP3D"
     },
@@ -60,7 +60,7 @@
       "title": "My shadow",
       "size": "12 × 9 in",
       "status": "available",
-      "price": 47500,
+      "price": 35000,
       "image": "/paintings/imported/my-shadow-white.jpg",
       "thumbnail": "/paintings/imported/thumbs/my-shadow-white.webp",
       "file": "imported/my-shadow.jpg",
@@ -105,8 +105,8 @@
         }
       ],
       "printPaymentLink": "https://buy.stripe.com/5kQfZig8QdA24pC3H42ZO3X",
-      "purchasePaymentLink": "https://buy.stripe.com/aFafZi9Ks7bE9JW91o2ZO40",
-      "purchasePaymentLinkId": "plink_1UaWFSJfRoNnQ3sFZitJ7j5M",
+      "purchasePaymentLink": "https://buy.stripe.com/5kQfZi3m41Rk9JW6Tg2ZQ03",
+      "purchasePaymentLinkId": "plink_1Ui0F2JfRoNnQ3sFHc4i94jg",
       "stripeProductId": "prod_VbjibeUOGpSEL1"
     },
     {
@@ -114,7 +114,7 @@
       "title": "You see the trick here, really, is to always leave things a little awkward",
       "size": "14 × 11 in",
       "status": "available",
-      "price": 47500,
+      "price": 37500,
       "image": "/paintings/imported/leave-things-a-little-awkward-white.jpg",
       "thumbnail": "/paintings/imported/thumbs/leave-things-a-little-awkward-white.webp",
       "file": "imported/leave-things-a-little-awkward.jpg",
@@ -158,8 +158,8 @@
         }
       ],
       "printPaymentLink": "https://buy.stripe.com/00w4gA6ygeE6g8k3H42ZO41",
-      "purchasePaymentLink": "https://buy.stripe.com/5kQ8wQ7Ck1Rk3ly3H42ZO44",
-      "purchasePaymentLinkId": "plink_1UaWFUJfRoNnQ3sFbm3oSQkE",
+      "purchasePaymentLink": "https://buy.stripe.com/dRm9AUcWE53we0c91o2ZQ02",
+      "purchasePaymentLinkId": "plink_1Ui0F2JfRoNnQ3sFc87Cvxlj",
       "stripeProductId": "prod_VbjiGMkfo8zo9q"
     },
     {
@@ -329,7 +329,7 @@
       "size": "46 × 40 in",
       "medium": "Oil on canvas",
       "status": "available",
-      "price": 47500,
+      "price": 125000,
       "image": "/paintings/imported/insanity-color-graded-v3.jpg",
       "collection": "selected-originals",
       "tags": [
@@ -375,8 +375,8 @@
         }
       ],
       "printPaymentLink": "https://buy.stripe.com/dRmfZiaOw0Ng2hu4L82ZP05",
-      "purchasePaymentLink": "https://buy.stripe.com/cNifZif4M1Rk4pC6Tg2ZP08",
-      "purchasePaymentLinkId": "plink_1UaWFZJfRoNnQ3sFDOQdDT87",
+      "purchasePaymentLink": "https://buy.stripe.com/5kQ8wQ1dW9jM7BO7Xk2ZQ0f",
+      "purchasePaymentLinkId": "plink_1Ui0FHJfRoNnQ3sFH6eJSfw8",
       "stripeProductId": "prod_VbjjmnWi79yNmc"
     },
     {
@@ -492,8 +492,8 @@
       "size": "28 × 18 in",
       "medium": "Oil, acrylic, and paper on black plexiglass",
       "status": "available",
-      "price": 47500,
-      "image": "/paintings/imported/bedouin-2026-black-plexiglass.jpg",
+      "price": 75000,
+      "image": "/paintings/imported/bedouin-2026-high-resolution.jpg",
       "collection": "selected-originals",
       "tags": [
         "Selected Originals",
@@ -501,7 +501,7 @@
       ],
       "printsAvailable": true,
       "featured": true,
-      "thumbnail": "/paintings/imported/thumbs/bedouin.jpg",
+      "thumbnail": "/paintings/imported/thumbs/bedouin-high-resolution.webp",
       "file": "imported/bedouin-2026-black-plexiglass.jpg",
       "printPrices": {
         "Small": 3000,
@@ -536,8 +536,8 @@
         }
       ],
       "printPaymentLink": "https://buy.stripe.com/bJefZi9Ks1Rkf4g2D02ZP0c",
-      "purchasePaymentLink": "https://buy.stripe.com/aFafZie0IfIa2hu6Tg2ZP0f",
-      "purchasePaymentLinkId": "plink_1UaWFcJfRoNnQ3sF2FPrMUlX",
+      "purchasePaymentLink": "https://buy.stripe.com/00w00k4q82Vo09ma5s2ZQ0a",
+      "purchasePaymentLinkId": "plink_1Ui0FCJfRoNnQ3sFsXdqByvb",
       "stripeProductId": "prod_VbjjPgdhTlAJ2Y"
     },
     {
@@ -547,7 +547,7 @@
       "size": "5 × 8 in",
       "medium": "Acrylic on paper",
       "status": "available",
-      "price": 27500,
+      "price": 22500,
       "image": "/paintings/imported/nyc-study-brooklyn-bridge.jpg",
       "collection": "nyc-studies",
       "tags": [
@@ -592,9 +592,9 @@
         }
       ],
       "printPaymentLink": "https://buy.stripe.com/4gMfZi4q8eE64pCgtQ2ZP0g",
-      "purchasePaymentLink": "https://buy.stripe.com/5kQaEY6yg67Ag8k6Tg2ZP3S",
+      "purchasePaymentLink": "https://buy.stripe.com/8x2cN6e0I7bE09melI2ZP45",
       "stripeProductId": "prod_VTT3ON5t2pzuvg",
-      "purchasePaymentLinkId": "plink_1Uaj33JfRoNnQ3sFWIaRrWuA"
+      "purchasePaymentLinkId": "plink_1Ui0EsJfRoNnQ3sFQi0aHKNg"
     },
     {
       "slug": "blue-tower-study",
@@ -603,7 +603,7 @@
       "size": "8 × 5 in",
       "medium": "Acrylic on paper",
       "status": "available",
-      "price": 27500,
+      "price": 22500,
       "image": "/paintings/imported/nyc-study-blue-tower.jpg",
       "collection": "nyc-studies",
       "tags": [
@@ -648,9 +648,9 @@
         }
       ],
       "printPaymentLink": "https://buy.stripe.com/9B6aEYaOw1Rke0cgtQ2ZP0j",
-      "purchasePaymentLink": "https://buy.stripe.com/6oU3cw9Ks2Vof4g5Pc2ZP3T",
+      "purchasePaymentLink": "https://buy.stripe.com/6oU00kg8QfIa1dqa5s2ZP43",
       "stripeProductId": "prod_VTT3U59ZbGjVvr",
-      "purchasePaymentLinkId": "plink_1Uaj38JfRoNnQ3sFOR5N6cpu"
+      "purchasePaymentLinkId": "plink_1Ui0ErJfRoNnQ3sF44S363iY"
     },
     {
       "slug": "waterfront-dusk-study",
@@ -659,7 +659,7 @@
       "size": "5 × 8 in",
       "medium": "Acrylic on paper",
       "status": "available",
-      "price": 27500,
+      "price": 22500,
       "image": "/paintings/imported/waterfront-dusk-study-gallery.jpg",
       "collection": "nyc-studies",
       "tags": [
@@ -704,9 +704,9 @@
         }
       ],
       "printPaymentLink": "https://buy.stripe.com/3cI3cw09S53w3ly2D02ZP0m",
-      "purchasePaymentLink": "https://buy.stripe.com/9B6aEY1dWanQ7BOcdA2ZP3U",
+      "purchasePaymentLink": "https://buy.stripe.com/aFadRaf4M7bE7BO2D02ZP44",
       "stripeProductId": "prod_VTT33UAEXCJEiT",
-      "purchasePaymentLinkId": "plink_1Uaj3DJfRoNnQ3sFQG5jR4HA"
+      "purchasePaymentLinkId": "plink_1Ui0ErJfRoNnQ3sFzqlhOUFD"
     },
     {
       "slug": "night-block-study",
@@ -715,7 +715,7 @@
       "size": "8 × 5 in",
       "medium": "Acrylic on paper",
       "status": "available",
-      "price": 27500,
+      "price": 22500,
       "image": "/paintings/imported/nyc-study-night-block.jpg",
       "collection": "nyc-studies",
       "tags": [
@@ -760,9 +760,9 @@
         }
       ],
       "printPaymentLink": "https://buy.stripe.com/3cIcN61dWanQ6xKcdA2ZP0p",
-      "purchasePaymentLink": "https://buy.stripe.com/00waEYe0IeE6f4gfpM2ZP3V",
+      "purchasePaymentLink": "https://buy.stripe.com/4gM3cw7Ck53we0cgtQ2ZP47",
       "stripeProductId": "prod_VTT4wXOCf8supu",
-      "purchasePaymentLinkId": "plink_1Uaj3IJfRoNnQ3sFdjvW2l57"
+      "purchasePaymentLinkId": "plink_1Ui0ExJfRoNnQ3sFLOnc26oB"
     },
     {
       "slug": "river-trees-study",
@@ -771,7 +771,7 @@
       "size": "8 × 5 in",
       "medium": "Acrylic on paper",
       "status": "available",
-      "price": 27500,
+      "price": 22500,
       "image": "/paintings/imported/nyc-study-river-trees.jpg",
       "collection": "nyc-studies",
       "tags": [
@@ -816,9 +816,9 @@
         }
       ],
       "printPaymentLink": "https://buy.stripe.com/dRmeVe3m467Af4gelI2ZP0s",
-      "purchasePaymentLink": "https://buy.stripe.com/14A14og8QanQ6xK2D02ZP3W",
+      "purchasePaymentLink": "https://buy.stripe.com/00w14obSAcvYbS4elI2ZQ00",
       "stripeProductId": "prod_VTT40B5xhrswwS",
-      "purchasePaymentLinkId": "plink_1Uaj3OJfRoNnQ3sF1uwKxTbo"
+      "purchasePaymentLinkId": "plink_1Ui0ExJfRoNnQ3sFMq6jiptm"
     },
     {
       "slug": "green-field-study",
@@ -827,7 +827,7 @@
       "size": "8 × 5 in",
       "medium": "Acrylic on paper",
       "status": "available",
-      "price": 27500,
+      "price": 22500,
       "image": "/paintings/imported/green-field-study.jpg",
       "collection": "nyc-studies",
       "tags": [
@@ -871,9 +871,9 @@
         }
       ],
       "printPaymentLink": "https://buy.stripe.com/8x28wQ5ucanQ9JW5Pc2ZP0v",
-      "purchasePaymentLink": "https://buy.stripe.com/dRmeVe7CkbrU7BOfpM2ZP3X",
+      "purchasePaymentLink": "https://buy.stripe.com/9B6aEYf4M67A3ly5Pc2ZP46",
       "stripeProductId": "prod_VTT4KUImTeEFUT",
-      "purchasePaymentLinkId": "plink_1Uaj3UJfRoNnQ3sFmUAVZ2MD"
+      "purchasePaymentLinkId": "plink_1Ui0ExJfRoNnQ3sFG9llB57x"
     },
     {
       "slug": "city-street",
@@ -882,7 +882,7 @@
       "size": "36 × 46 in",
       "medium": "Mixed media",
       "status": "available",
-      "price": 47500,
+      "price": 115000,
       "image": "/paintings/imported/03_City Street_2026_36 x 46in_Mixed media.jpg",
       "tags": [
         "Selected Originals",
@@ -927,9 +927,9 @@
         }
       ],
       "printPaymentLink": "https://buy.stripe.com/fZubJ22i00Ng8FSdhE2ZP0y",
-      "purchasePaymentLink": "https://buy.stripe.com/fZu14o09S3Zs7BO6Tg2ZP0B",
+      "purchasePaymentLink": "https://buy.stripe.com/14A9AU3m49jM4pCdhE2ZQ0e",
       "stripeProductId": "prod_VTT4YXyuYShSSP",
-      "purchasePaymentLinkId": "plink_1UaWFlJfRoNnQ3sFLOrTBNHY"
+      "purchasePaymentLinkId": "plink_1Ui0FHJfRoNnQ3sFUkHWEJq4"
     },
     {
       "slug": "candle",
@@ -1152,7 +1152,7 @@
       "size": "18 × 24 in",
       "medium": "Oil on linen",
       "status": "available",
-      "price": 47500,
+      "price": 65000,
       "image": "/paintings/imported/heaven.jpg",
       "tags": [
         "Archive",
@@ -1198,9 +1198,9 @@
         }
       ],
       "printPaymentLink": "https://buy.stripe.com/4gM4gA09SdA29JW91o2ZP0O",
-      "purchasePaymentLink": "https://buy.stripe.com/00wfZiaOw0NgaO0cdA2ZP0R",
+      "purchasePaymentLink": "https://buy.stripe.com/aFa6oI8Go9jM9JWdhE2ZQ06",
       "stripeProductId": "prod_VTT4Lk5x7jQlB1",
-      "purchasePaymentLinkId": "plink_1UaWFsJfRoNnQ3sFIzP0fRvl"
+      "purchasePaymentLinkId": "plink_1Ui0F7JfRoNnQ3sFX4cYoPIG"
     },
     {
       "slug": "tree",
@@ -1261,7 +1261,7 @@
       "size": "8 × 6 in",
       "medium": "Oil on canvas board",
       "status": "available",
-      "price": 47500,
+      "price": 30000,
       "image": "/paintings/imported/Runnin_2025_8 x 6in_Oil on canvas board-EDIT.jpg",
       "tags": [
         "Selected Originals",
@@ -1306,9 +1306,9 @@
         }
       ],
       "printPaymentLink": "https://buy.stripe.com/bJe3cwf4ManQbS4cdA2ZP0V",
-      "purchasePaymentLink": "https://buy.stripe.com/fZufZi6ygcvYaO07Xk2ZP0Y",
+      "purchasePaymentLink": "https://buy.stripe.com/7sY4gAe0I0Ng6xK4L82ZQ01",
       "stripeProductId": "prod_VTT4RvvvVh1dCO",
-      "purchasePaymentLinkId": "plink_1UaWFvJfRoNnQ3sFhXtGEfjj"
+      "purchasePaymentLinkId": "plink_1Ui0ExJfRoNnQ3sFKOApdW6E"
     },
     {
       "slug": "head-i",
@@ -1317,7 +1317,7 @@
       "size": "36 × 36 in",
       "medium": "Oil on canvas",
       "status": "available",
-      "price": 47500,
+      "price": 95000,
       "image": "/paintings/imported/head 1.jpg",
       "tags": [
         "Archive",
@@ -1362,9 +1362,9 @@
         }
       ],
       "printPaymentLink": "https://buy.stripe.com/aFadRa7Ck1RkaO0gtQ2ZP0Z",
-      "purchasePaymentLink": "https://buy.stripe.com/4gMcN67Ck7bEbS4elI2ZP12",
+      "purchasePaymentLink": "https://buy.stripe.com/8x27sM5uc3Zse0c7Xk2ZQ0d",
       "stripeProductId": "prod_VTT4HoVNGXlttN",
-      "purchasePaymentLinkId": "plink_1UaWFwJfRoNnQ3sFZCnk3X4n"
+      "purchasePaymentLinkId": "plink_1Ui0FCJfRoNnQ3sFT85yfyur"
     },
     {
       "slug": "head-iii",
@@ -1373,7 +1373,7 @@
       "size": "36 × 36 in",
       "medium": "Oil on canvas",
       "status": "available",
-      "price": 47500,
+      "price": 95000,
       "image": "/paintings/imported/heaad 4.jpg",
       "tags": [
         "Archive",
@@ -1418,9 +1418,9 @@
         }
       ],
       "printPaymentLink": "https://buy.stripe.com/8x23cwcWE7bE09mgtQ2ZP13",
-      "purchasePaymentLink": "https://buy.stripe.com/fZu6oI8Go0Ng9JW91o2ZP16",
+      "purchasePaymentLink": "https://buy.stripe.com/5kQ14of4M67A4pC7Xk2ZQ0b",
       "stripeProductId": "prod_VTT4gBxpe60DS5",
-      "purchasePaymentLinkId": "plink_1UaWFyJfRoNnQ3sFWvAK4hVv"
+      "purchasePaymentLinkId": "plink_1Ui0FCJfRoNnQ3sFofmQ7nZp"
     },
     {
       "slug": "head-iv",
@@ -1429,7 +1429,7 @@
       "size": "36 × 36 in",
       "medium": "Oil on canvas",
       "status": "available",
-      "price": 47500,
+      "price": 95000,
       "image": "/paintings/imported/head 3.jpg",
       "tags": [
         "Archive",
@@ -1474,9 +1474,9 @@
         }
       ],
       "printPaymentLink": "https://buy.stripe.com/5kQaEY1dW3Zs5tGa5s2ZP17",
-      "purchasePaymentLink": "https://buy.stripe.com/5kQfZi7CkdA2aO0cdA2ZP1a",
+      "purchasePaymentLink": "https://buy.stripe.com/fZu14o3m453waO0gtQ2ZQ0c",
       "stripeProductId": "prod_VTT4WRFZGSspzm",
-      "purchasePaymentLinkId": "plink_1UaWG0JfRoNnQ3sFfYFU6gbk"
+      "purchasePaymentLinkId": "plink_1Ui0FCJfRoNnQ3sFCPoROPRE"
     },
     {
       "slug": "wrong-way",
@@ -1488,7 +1488,7 @@
       "file": "imported/wrong-way.jpg",
       "source": "https://www.instagram.com/p/DDV5tquuJB4/",
       "uploadedAt": "2024-12-09T03:17:14.678000+00:00",
-      "price": 47500,
+      "price": 35000,
       "printsAvailable": true,
       "printPrices": {
         "Small": 3000,
@@ -1528,8 +1528,8 @@
         }
       ],
       "printPaymentLink": "https://buy.stripe.com/9B614o4q8gMeg8k91o2ZP3G",
-      "purchasePaymentLink": "https://buy.stripe.com/14AfZi4q853we0c0uS2ZP3J",
-      "purchasePaymentLinkId": "plink_1UaiqdJfRoNnQ3sFdm0OpK41",
+      "purchasePaymentLink": "https://buy.stripe.com/5kQ7sMaOw0Ng1dq3H42ZQ04",
+      "purchasePaymentLinkId": "plink_1Ui0F2JfRoNnQ3sFNm8LMdak",
       "stripeProductId": "prod_VbwkivSwKjV0mp"
     },
     {
@@ -1592,7 +1592,7 @@
       "size": "18 × 24 in",
       "medium": "Oil on canvas",
       "status": "available",
-      "price": 47500,
+      "price": 65000,
       "image": "/paintings/imported/09-30-2024 13.34.jpg",
       "tags": [
         "Archive",
@@ -1638,9 +1638,9 @@
         }
       ],
       "printPaymentLink": "https://buy.stripe.com/cNibJ23m48fI7BOa5s2ZP1b",
-      "purchasePaymentLink": "https://buy.stripe.com/7sY9AUg8Q7bE1dqgtQ2ZP1e",
+      "purchasePaymentLink": "https://buy.stripe.com/5kQ28s8Go53w6xK2D02ZQ09",
       "stripeProductId": "prod_VTT48CTgeHPlYh",
-      "purchasePaymentLinkId": "plink_1UaWG1JfRoNnQ3sFKNRsiYf5"
+      "purchasePaymentLinkId": "plink_1Ui0F7JfRoNnQ3sFhJu6KqCB"
     },
     {
       "slug": "cow",
@@ -1743,7 +1743,7 @@
       "size": "16 × 12 in",
       "medium": "Oil on canvas",
       "status": "available",
-      "price": 47500,
+      "price": 45000,
       "image": "/paintings/imported/pain.jpg",
       "tags": [
         "Archive",
@@ -1789,9 +1789,9 @@
         }
       ],
       "printPaymentLink": "https://buy.stripe.com/3cI5kEbSAfIa2hu4L82ZP1l",
-      "purchasePaymentLink": "https://buy.stripe.com/9B63cw8Go1Rk7BO1yW2ZP1o",
+      "purchasePaymentLink": "https://buy.stripe.com/fZudRa5uc2VoaO06Tg2ZQ07",
       "stripeProductId": "prod_VTT44dA21g6fCL",
-      "purchasePaymentLinkId": "plink_1UaWG5JfRoNnQ3sFd2jtTWlE"
+      "purchasePaymentLinkId": "plink_1Ui0F7JfRoNnQ3sFlsfoP0NJ"
     },
     {
       "slug": "sitting-figure",
@@ -1800,7 +1800,7 @@
       "size": "18 × 24 in",
       "medium": "Oil on canvas",
       "status": "available",
-      "price": 47500,
+      "price": 65000,
       "image": "/paintings/imported/sitting-figure.jpg",
       "tags": [
         "Archive",
@@ -1846,9 +1846,9 @@
         }
       ],
       "printPaymentLink": "https://buy.stripe.com/bJeaEY6yggMe7BOb9w2ZP1p",
-      "purchasePaymentLink": "https://buy.stripe.com/eVqeVe7CkgMe4pCgtQ2ZP1s",
+      "purchasePaymentLink": "https://buy.stripe.com/cNibJ27Ck67Af4g91o2ZQ08",
       "stripeProductId": "prod_VTT4OfXl3wcs6o",
-      "purchasePaymentLinkId": "plink_1UaWG7JfRoNnQ3sFJ2lqcYY7"
+      "purchasePaymentLinkId": "plink_1Ui0F7JfRoNnQ3sFPdgTP37C"
     },
     {
       "slug": "mask-off",
@@ -1910,7 +1910,7 @@
       "size": "11 × 8½ in",
       "medium": "pencil on thick paper",
       "status": "available",
-      "price": 47500,
+      "price": 17500,
       "image": "/paintings/imported/doc02433320251113181942_0006.jpg",
       "tags": [
         "Archive",
@@ -1955,9 +1955,9 @@
         }
       ],
       "printPaymentLink": "https://buy.stripe.com/eVqeVebSA7bE1dqfpM2ZP1w",
-      "purchasePaymentLink": "https://buy.stripe.com/7sY8wQ1dW0Ng9JW6Tg2ZP1z",
+      "purchasePaymentLink": "https://buy.stripe.com/9B6fZi3m4fIa3lycdA2ZP42",
       "stripeProductId": "prod_VTT4POnEvl4n3V",
-      "purchasePaymentLinkId": "plink_1UaWGAJfRoNnQ3sFdWsn0qB0"
+      "purchasePaymentLinkId": "plink_1Ui0EWJfRoNnQ3sFRNI6hz5h"
     },
     {
       "file": "09-30-2024 13.34_2.jpg",
